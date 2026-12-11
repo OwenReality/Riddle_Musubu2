@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>謎解きサイト | 結城むすぶに捧げる謎</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="card">
+    <img src="title/title_mitarashi-dango.jpg" alt="みたらしだんごのタイトル画像" class="question-image">
+    <button type="button" class="image-zoom-trigger" id="openImage" aria-label="画像をフルサイズで表示">
+      <img src="riddle_mitarashi-dango.jpg" alt="みたらしだんごからの謎" class="question-image">
+    </button>
+    <dialog class="image-zoom-dialog" id="imageDialog" aria-label="画像の拡大表示">
+      <button type="button" class="image-zoom-close" id="closeImage">閉じる</button>
+      <img src="riddle_mitarashi-dango.jpg" alt="みたらしだんごからの謎">
+    </dialog>
+    <p class="image-zoom-hint">画像をクリックすると大きく表示できます。</p>
+    <p class="question">【みたらしだんごからの謎】<br>当てはまるセリフをひらがなで入力してください。
+    
+    <div class="answer-box">
+      <input type="text" id="answerInput" placeholder="答えを入力">
+      <button onclick="checkAnswer()">送信</button>
+    </div>
+    <a class="home-button" href="../home.html">ホームに戻る</a>
+
+    <p id="resultMessage" class="result"></p>
+  </div>
+
+  <script>
+    const imageDialog = document.getElementById("imageDialog");
+
+    document.getElementById("openImage").addEventListener("click", () => {
+      imageDialog.showModal();
+    });
+
+    document.getElementById("closeImage").addEventListener("click", () => {
+      imageDialog.close();
+    });
+
+    imageDialog.addEventListener("click", (event) => {
+      if (event.target === imageDialog) {
+        imageDialog.close();
+      }
+    });
+
+    function checkAnswer() {
+      const input = document.getElementById("answerInput").value.trim();
+      const message = document.getElementById("resultMessage");
+
+      // 正解（ひらがな・カタカナに対応）
+      if (input === "みたらしまずい" || input === "ミタラシマズイ") {
+        localStorage.setItem("riddle_mitarashi-dango_completed", "true");
+        message.innerText = "🎉 正解！！";
+        message.style.color = "#2e7d32";
+        setTimeout(() => {
+          window.location.href = "../home.html";
+        }, 2000);
+      } else {
+        message.innerText = "❌ 不正解...";
+        message.style.color = "#c62828";
+      }
+    }
+  </script>
+  <footer class="site-footer">Created by Owen</footer>
+</body>
+</html>

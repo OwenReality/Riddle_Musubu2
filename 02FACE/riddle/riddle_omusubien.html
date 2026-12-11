@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>謎解きサイト | 結城むすぶに捧げる謎</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="card">
+    <img src="title/title_omusubien.jpg" alt="お結び縁のタイトル画像" class="question-image">
+    <button type="button" class="image-zoom-trigger" id="openImage" aria-label="画像をフルサイズで表示">
+      <img src="riddle_omusubien.jpg" alt="お結び縁からの謎" class="question-image">
+    </button>
+    <dialog class="image-zoom-dialog" id="imageDialog" aria-label="画像の拡大表示">
+      <button type="button" class="image-zoom-close" id="closeImage">閉じる</button>
+      <img src="riddle_omusubien.jpg" alt="お結び縁からの謎">
+    </dialog>
+    <p class="image-zoom-hint">画像をクリックすると大きく表示できます。</p>
+    <p class="question">【お結び縁からの謎】<br>（これが最後の問題です。頑張ってください。）</p>
+
+    <a class="home-button" href="../home.html">ホームに戻る</a>
+  </div>
+
+  <script>
+    const imageDialog = document.getElementById("imageDialog");
+
+    document.getElementById("openImage").addEventListener("click", () => {
+      imageDialog.showModal();
+    });
+
+    document.getElementById("closeImage").addEventListener("click", () => {
+      imageDialog.close();
+    });
+
+    imageDialog.addEventListener("click", (event) => {
+      if (event.target === imageDialog) {
+        imageDialog.close();
+      }
+    });
+  </script>
+  <footer class="site-footer">Created by Owen</footer>
+</body>
+</html>

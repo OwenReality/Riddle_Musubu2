@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>謎解きサイト | 結城むすぶに捧げる謎</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <main class="card home-card">
+    <h1 class="home-title">ヒントを選んでください</h1>
+    <nav class="image-grid" aria-label="謎ごとのヒント">
+      <button class="image-placeholder hint-choice" type="button" data-character="ao.">
+        <img src="../icon/icon_ao.png" alt="ao.からの謎のヒント">
+      </button>
+      <button class="image-placeholder hint-choice" type="button" data-character="エマージェン・シー">
+        <img src="../icon/icon_emergency.png" alt="エマージェン・シーからの謎のヒント">
+      </button>
+      <button class="image-placeholder hint-choice" type="button" data-character="二律背反">
+        <img src="../icon/icon_niritsu-haihan.png" alt="二律背反からの謎のヒント">
+      </button>
+      <button class="image-placeholder hint-choice" type="button" data-character="藍月漣">
+        <img src="../icon/icon_aizukiren.png" alt="藍月漣からの謎のヒント">
+      </button>
+      <button class="image-placeholder hint-choice" type="button" data-character="古都子">
+        <img src="../icon/icon_kotoko.png" alt="古都子からの謎のヒント">
+      </button>
+      <button class="image-placeholder hint-choice" type="button" data-character="白兎華音">
+        <img src="../icon/icon_kanon.png" alt="白兎華音からの謎のヒント">
+      </button>
+      <button class="image-placeholder hint-choice" type="button" data-character="かびのすけ">
+        <img src="../icon/icon_kabinosuke.png" alt="かびのすけからの謎のヒント">
+      </button>
+      <button class="image-placeholder hint-choice" type="button" data-character="みたらしだんご">
+        <img src="../icon/icon_mitarashi-dango.png" alt="みたらしだんごからの謎のヒント">
+      </button>
+      <button class="image-placeholder hint-choice" type="button" data-character="素晴">
+        <img src="../icon/icon_subaru.png" alt="素晴からの謎のヒント">
+      </button>
+      <button class="image-placeholder hint-choice" type="button" data-character="ゆーき">
+        <img src="../icon/icon_yuki.png" alt="ゆーきからの謎のヒント">
+      </button>
+      <button class="image-placeholder hint-choice" type="button" data-character="エンドロール">
+        <img src="../icon/icon_endrole.png" alt="エンドロールからの謎のヒント">
+      </button>
+      <button class="image-placeholder hint-choice" type="button" data-character="瑠魔">
+        <img src="../icon/icon_ruma.png" alt="瑠魔からの謎のヒント">
+      </button>
+      <button class="image-placeholder hint-choice" type="button" data-character="東条ユウ">
+        <img src="../icon/icon_toujouyu.png" alt="東条ユウからの謎のヒント">
+      </button>
+      <button class="image-placeholder hint-choice" type="button" data-character="まぐたろう">
+        <img src="../icon/icon_magutarou.png" alt="まぐたろうからの謎のヒント">
+      </button>
+      <button class="image-placeholder hint-choice" type="button" data-character="央延">
+        <img src="../icon/icon_owen.png" alt="央延からの謎のヒント">
+      </button>
+    </nav>
+    <section id="hintPanel" class="hint-panel" aria-label="選択した謎のヒント" hidden>
+      <div id="hintList" class="hint-list"></div>
+    </section>
+    <nav class="help-ao-options" aria-label="ヒントの操作">
+      <a class="help-ao-option" href="help_hint_next.html">その先のヒント</a>
+      <a class="help-ao-option" href="../home.html">ホームへ戻る</a>
+    </nav>
+  </main>
+  <script>
+    const hintContents = {
+      "ao.": 
+      ["とある表をもとに、矢印で移動していると考えましょう。", 
+      "五十音表を使って考えましょう。", 
+      "五十音表で「ば」の２つ右は「だ」、というように考えましょう。"],
+      "エマージェン・シー": 
+      ["まずは迷路を解いてみましょう。全ての火を通ることを忘れずに。",
+      "「ひろわぬみずのあいだにてひをけしてみよう」となります。",
+      "拾わぬ水の間の「ひげきてき」から「ひ」を消してみましょう。"],
+      "二律背反": 
+      ["下のマークは「切る方向」と考えてみましょう。", 
+      "上のマークを縦横に切ってみましょう。", 
+      "「∞」を横に切り、90°回すと「3」になります。"],
+      "藍月漣": 
+      ["12個ある漢字のうち、右側のどこかにあります。", 
+      "漢字を組み合わせて考えましょう。", 
+      "「王」と「求」を組み合わせると「球」になりますね。"],
+      "古都子": 
+      ["22222 44444 22222が「ことこ」を指します。", 
+      "今の世代の若者には馴染みがないかもしれません。", 
+      "ガラケーのテンキーを思い出してみましょう。"],
+      "白兎華音": 
+      ["※やや難易度が高い問題です。何番目のアルファベットかが重要です。", 
+      "数字を出したのち、計算が必要です。", 
+      "A,S,M,Rが何番目かを足すと、51となるはずです。"],
+      "かびのすけ": 
+      ["まずは漢字に変換してみましょう。", 
+      "漢字に変換したら、どこかしらに色が見えるはずです。", 
+      "「木登りの」漢字の一部だけでなく、全体を見てみましょう。"],
+      "みたらしだんご": 
+      ["※やや難易度が高い問題です。「モナトナコナ」は「むすぶ」を指しています。", 
+      "あなたの周囲にある、ある道具を見ると気づけるかもしれません。", 
+      "ずばり、キーボードに着目してみましょう。（たまに表示がないものがあるので必要なら検索してください。）"],
+      "素晴": 
+      ["まずは①～⑥に入る言葉を考えましょう。全て漢字２字で表せる言葉です。", 
+      "「あし→いす」になっていますね。", 
+      "上から当てはまるのは、美化（びか）、椰子（やし）、意味（いみ）です。"],
+      "ゆーき": 
+      ["矢印はある共通の変化を表しています。", 
+      "右下のイラストは「追手」です。", 
+      "「あさ」り→「お」り、になってますね。"],
+      "エンドロール": 
+      ["まさしく内輪ネタがあります。", "人間のとある部分を指しています。", "「う、うわー！結城むすぶだ！かわ(ry」"],
+      "瑠魔": 
+      ["イラストが可愛いからヒントなんかいらないよね。", 
+      "「魚」が「弱」いみたいですね", 
+      "「鰯」も知らないんすか？"],
+      "東条ユウ": 
+      ["問題画像をクリックしてみましょう。", 
+      "「トウジョウユウ」とわざわざカタカナで表記してますね。", 
+      "「ユウキムスブ」の前方と、「トウジョウユウ」の後方に共通しているのは？"],
+      "まぐたろう": 
+      ["右上は「マグマ」を指しています。", 
+      "上から二段目左は「ネット」です。", 
+      "「ネット」が「マグネット」になってますよ。"],
+      "央延": 
+      ["この画面だけでは解けません。", 
+      "チュートリアルの問題を見てみましょう。", 
+      "チュートリアルの問題のどこかに、「王」「梅」が２分割されているはずです。"],
+    };
+
+    const hintPanel = document.getElementById("hintPanel");
+    const hintList = document.getElementById("hintList");
+    const hintChoices = document.querySelectorAll(".hint-choice");
+
+    hintChoices.forEach((choice) => {
+      choice.setAttribute("aria-pressed", "false");
+      choice.addEventListener("click", () => {
+        hintChoices.forEach((button) => {
+          button.setAttribute("aria-pressed", String(button === choice));
+        });
+
+        const character = choice.dataset.character;
+        hintList.replaceChildren();
+        hintPanel.hidden = false;
+
+        for (let index = 1; index <= 3; index += 1) {
+          const hintItem = document.createElement("details");
+          hintItem.className = "hint-item";
+
+          const summary = document.createElement("summary");
+          const hintType = [
+            "（ノーリスク）",
+            "（スクワット20回）",
+            "（200字の可愛いセリフをChatGPTに作らせてね）",
+          ][index - 1];
+          summary.textContent = `${character}からの謎のヒント${index}${hintType}`;
+
+          const content = document.createElement("p");
+          content.className = "hint-content";
+          content.textContent =
+            hintContents[character][index - 1] || "このヒントは未入力です。";
+
+          hintItem.append(summary, content);
+          hintList.append(hintItem);
+        }
+      });
+    });
+  </script>
+  <footer class="site-footer">Created by Owen</footer>
+</body>
+</html>

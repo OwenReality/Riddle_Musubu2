@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>謎解きサイト | 結城むすぶに捧げる謎</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="card home-card">
+    <h1 class="home-title">謎を選んでください</h1>
+    <nav class="image-grid" aria-label="謎の一覧">
+      <a class="image-placeholder" href="riddle/riddle_ao.html" aria-label="ao.からの謎">
+        <img src="icon/icon_ao.png" alt="ao.">
+      </a>
+      <a class="image-placeholder" href="riddle/riddle_emergency.html" aria-label="エマージェン・シーからの謎">
+        <img src="icon/icon_emergency.png" alt="エマージェン・シー">
+      </a>
+      <a class="image-placeholder" href="riddle/riddle_niritsu-haihan.html" aria-label="二律背反からの謎">
+        <img src="icon/icon_niritsu-haihan.png" alt="二律背反">
+      </a>
+      <a class="image-placeholder" href="riddle/riddle_aizukiren.html" aria-label="藍月漣からの謎">
+        <img src="icon/icon_aizukiren.png" alt="藍月漣">
+      </a>
+      <a class="image-placeholder" href="riddle/riddle_kotoko.html" aria-label="古都子からの謎">
+        <img src="icon/icon_kotoko.png" alt="古都子">
+      </a>
+      <a class="image-placeholder" href="riddle/riddle_kanon.html" aria-label="白兎華音からの謎">
+        <img src="icon/icon_kanon.png" alt="白兎華音">
+      </a>
+      <a class="image-placeholder" href="riddle/riddle_kabinosuke.html" aria-label="かびのすけからの謎">
+        <img src="icon/icon_kabinosuke.png" alt="かびのすけ">
+      </a>
+      <a class="image-placeholder" href="riddle/riddle_mitarashi-dango.html" aria-label="みたらしだんごからの謎">
+        <img src="icon/icon_mitarashi-dango.png" alt="みたらしだんご">
+      </a>
+      <a class="image-placeholder" href="riddle/riddle_subaru.html" aria-label="素晴からの謎">
+        <img src="icon/icon_subaru.png" alt="素晴">
+      </a>
+      <a class="image-placeholder" href="riddle/riddle_yuki.html" aria-label="ゆーきからの謎">
+        <img src="icon/icon_yuki.png" alt="ゆーき">
+      </a>
+      <a class="image-placeholder" href="riddle/riddle_endrole.html" aria-label="エンドロールからの謎">
+        <img src="icon/icon_endrole.png" alt="エンドロール">
+      </a>
+      <a class="image-placeholder" href="riddle/riddle_ruma.html" aria-label="瑠魔からの謎">
+        <img src="icon/icon_ruma.png" alt="瑠魔"></a>
+      </a>
+      <a class="image-placeholder" href="riddle/riddle_toujouyu.html" aria-label="東条ユウからの謎">
+        <img src="icon/icon_toujouyu.png" alt="東条ユウ">
+      </a>
+      <a class="image-placeholder" href="riddle/riddle_magutarou.html" aria-label="まぐたろうからの謎">
+        <img src="icon/icon_magutarou.png" alt="まぐたろう">
+      </a>
+      <a class="image-placeholder" href="riddle/riddle_owen.html" aria-label="央延からの謎">
+        <img src="icon/icon_owen.png" alt="央延"></a>
+    </nav>
+    <a class="help-link" id="aoHelpLink" href="help_ao.html" aria-label="さかなにたすけをもとめる">
+      <img class="help-image" src="help/help_ao.png" alt="さかなにたすけをもとめる">
+    </a>
+    <p id="aoHelpError" class="result" role="alert" hidden>先に「ao.からの謎」に正解してください。</p>
+    <a class="help-link" id="ugamusubiLink" href="vs_ugamusubi.html" aria-label="ウガムスビに戦いを挑む">
+      <img class="help-image" src="ウガムスビに戦いを挑む.png" alt="ウガムスビに戦いを挑む">
+    </a>
+    <p id="ugamusubiError" class="result" role="alert" hidden>15問の謎をすべて解いてから挑戦してください。</p>
+    <a class="help-link" id="ugamusubiHelpLink" href="help_ugamusubi.html" aria-label="ウガムスビにたすけをもとめる" hidden>
+      <img class="help-image" src="ugamusubi_help.png" alt="ウガムスビにたすけをもとめる">
+    </a>
+  </main>
+  <script>
+    document.querySelectorAll(".image-placeholder").forEach((link) => {
+      const riddleFile = link.getAttribute("href").split("/").pop();
+      const completionKey = `${riddleFile.replace(".html", "")}_completed`;
+
+      if (localStorage.getItem(completionKey) === "true" ||
+          (completionKey === "riddle_ao_completed" &&
+            localStorage.getItem("aoRiddleCompleted") === "true")) {
+        link.classList.add("completed");
+      }
+    });
+
+    const aoHelpLink = document.getElementById("aoHelpLink");
+    const aoHelpError = document.getElementById("aoHelpError");
+
+    aoHelpLink.addEventListener("click", (event) => {
+      if (localStorage.getItem("riddle_ao_completed") !== "true" &&
+          localStorage.getItem("aoRiddleCompleted") !== "true") {
+        event.preventDefault();
+        aoHelpError.hidden = false;
+      }
+    });
+
+    const ugamusubiLink = document.getElementById("ugamusubiLink");
+    const ugamusubiError = document.getElementById("ugamusubiError");
+    const ugamusubiHelpLink = document.getElementById("ugamusubiHelpLink");
+    if (localStorage.getItem("ugamusubi_completed") === "true") {
+      ugamusubiHelpLink.hidden = false;
+    }
+
+    const completionKeys = [
+      "riddle_ao_completed",
+      "riddle_emergency_completed",
+      "riddle_niritsu-haihan_completed",
+      "riddle_aizukiren_completed",
+      "riddle_kotoko_completed",
+      "riddle_kanon_completed",
+      "riddle_kabinosuke_completed",
+      "riddle_mitarashi-dango_completed",
+      "riddle_subaru_completed",
+      "riddle_yuki_completed",
+      "riddle_endrole_completed",
+      "riddle_ruma_completed",
+      "riddle_toujouyu_completed",
+      "riddle_magutarou_completed",
+      "riddle_owen_completed",
+    ];
+
+    ugamusubiLink.addEventListener("click", (event) => {
+      const allCompleted = completionKeys.every((key) =>
+        key === "riddle_ao_completed"
+          ? localStorage.getItem(key) === "true" ||
+            localStorage.getItem("aoRiddleCompleted") === "true"
+          : localStorage.getItem(key) === "true"
+      );
+
+      if (!allCompleted) {
+        event.preventDefault();
+        ugamusubiError.hidden = false;
+      }
+    });
+  </script>
+  <footer class="site-footer">Created by Owen</footer>
+</body>
+</html>

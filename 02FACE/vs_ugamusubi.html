@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>謎解きサイト | 結城むすぶに捧げる謎</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="card">
+      <img src="ウガムスビに戦いを挑む.png" alt="ウガムスビのタイトル画像" class="question-image">
+    <button type="button" class="image-zoom-trigger" id="openImage" aria-label="画像をフルサイズで表示">
+      <img src="riddle_vsUgamusubi.jpg" alt="ウガムスビからの謎" class="question-image">
+    </button>
+    <dialog class="image-zoom-dialog" id="imageDialog" aria-label="画像の拡大表示">
+      <button type="button" class="image-zoom-close" id="closeImage">閉じる</button>
+      <img src="riddle_vsUgamusubi.jpg" alt="ウガムスビからの謎">
+    </dialog>
+    <div class="answer-box">
+      <input type="text" id="answerInput" placeholder="答えを入力">
+      <button onclick="checkAnswer()">送信</button>
+    </div>
+    <a class="home-button" href="home.html">ホームに戻る</a>
+
+    <p id="resultMessage" class="result"></p>
+  </div>
+
+  <script>
+    const completionKeys = [
+      "riddle_ao_completed",
+      "riddle_emergency_completed",
+      "riddle_niritsu-haihan_completed",
+      "riddle_aizukiren_completed",
+      "riddle_kotoko_completed",
+      "riddle_kanon_completed",
+      "riddle_kabinosuke_completed",
+      "riddle_mitarashi-dango_completed",
+      "riddle_subaru_completed",
+      "riddle_yuki_completed",
+      "riddle_endrole_completed",
+      "riddle_ruma_completed",
+      "riddle_toujouyu_completed",
+      "riddle_magutarou_completed",
+      "riddle_owen_completed",
+    ];
+
+    const allCompleted = completionKeys.every((key) =>
+      key === "riddle_ao_completed"
+        ? localStorage.getItem(key) === "true" ||
+          localStorage.getItem("aoRiddleCompleted") === "true"
+        : localStorage.getItem(key) === "true"
+    );
+
+    if (!allCompleted) {
+      window.location.replace("home.html");
+    }
+
+    const imageDialog = document.getElementById("imageDialog");
+
+    document.getElementById("openImage").addEventListener("click", () => {
+      imageDialog.showModal();
+    });
+
+    document.getElementById("closeImage").addEventListener("click", () => {
+      imageDialog.close();
+    });
+
+    imageDialog.addEventListener("click", (event) => {
+      if (event.target === imageDialog) {
+        imageDialog.close();
+      }
+    });
+
+    function checkAnswer() {
+      const input = document.getElementById("answerInput").value.trim();
+      const message = document.getElementById("resultMessage");
+
+      // 正解（ひらがな・カタカナに対応）
+      if (input === "やむ") {
+        message.innerText = "正解・・・？";
+        message.style.color = "#2e7d32";
+        setTimeout(() => {
+          window.location.href = "yamu.html";
+        }, 2000);
+      } else if (input === "ゆめ" || input === "夢") {
+        localStorage.setItem("ugamusubi_completed", "true");
+        message.innerText = "🎉 正解！！";
+        message.style.color = "#2e7d32";
+        setTimeout(() => {
+          window.location.href = "yume.html";
+        }, 2000);
+      } else {
+        message.innerText = "❌ 不正解...";
+        message.style.color = "#c62828";
+      }
+    }
+  </script>
+  <footer class="site-footer">Created by Owen</footer>
+</body>
+</html>

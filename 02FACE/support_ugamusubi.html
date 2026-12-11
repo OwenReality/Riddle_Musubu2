@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>謎解きサイト | 結城むすぶに捧げる謎</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="card support-ugamusubi-card">
+    <img src="Ugamusubi.jpeg" alt="ウガムスビ" class="question-image">
+    <p class="question">
+      「手伝ってほしい内容を言ってみろ。」
+      <br><br>あなたはこう答えた。
+      <br>「〈１〉からの謎を解くために、〈２〉からの謎のギミックを使って、
+      <br>〈３〉からの謎に対して〈４〉になるようにしたい。
+      <br>そのため、〈３〉からの謎を画面に表示している間に、
+      <br>ウガムスビには〈５〉の〈６〉で〈７〉を使ってほしい。」
+      <br><br>〈１〉～〈４〉は赤色の語群から、〈５〉～〈７〉は青色の語群から選んでください。
+      <br>※今回は漢字表記やアルファベット表記すべきところはすべて反映してください。
+    </p>
+
+    <section class="support-word-banks" aria-label="語群">
+      <div class="support-word-bank support-word-bank--red">
+        <h2>赤色の語群</h2>
+        <ul class="support-word-list" id="redWordBank">
+          <li>お結び縁</li><li>（お結び縁の名前を入れてください。）</li>
+        </ul>
+      </div>
+      <div class="support-word-bank support-word-bank--blue">
+        <h2>青色の語群</h2>
+        <ul class="support-word-list" id="blueWordBank">
+          <li>画面</li><li>部屋</li><li>入口</li><li>キーボード</li><li>近く</li>
+          <li>正面</li><li>後ろ</li><li>中央</li><li>左側</li><li>右側</li>
+          <li>魔法</li><li>ヒント</li><li>問題</li><li>威嚇</li><li>鱗</li><li>黄色</li><li>紫色</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="support-answer-grid" aria-label="回答欄">
+      <label>〈１〉<input class="support-answer-input" type="text" data-answer="0" autocomplete="off"></label>
+      <label>〈２〉<input class="support-answer-input" type="text" data-answer="1" autocomplete="off"></label>
+      <label>〈３〉<input class="support-answer-input" type="text" data-answer="2" autocomplete="off"></label>
+      <label>〈４〉<input class="support-answer-input" type="text" data-answer="3" autocomplete="off"></label>
+      <label>〈５〉<input class="support-answer-input" type="text" data-answer="4" autocomplete="off"></label>
+      <label>〈６〉<input class="support-answer-input" type="text" data-answer="5" autocomplete="off"></label>
+      <label>〈７〉<input class="support-answer-input" type="text" data-answer="6" autocomplete="off"></label>
+    </div>
+    <div class="answer-box">
+      <button id="submitAnswers" type="button">送信</button>
+    </div>
+    <p id="supportResult" class="result" aria-live="polite"></p>
+
+    <a class="home-button support-home-button" href="home.html">ホームへ戻る</a>
+  </main>
+  <footer class="site-footer">Created by Owen</footer>
+
+  <script>
+    const correctAnswers = ["お結び縁", "ゆーき", "央延", "ウガムスビ", "部屋", "中央", "魔法"];
+    const answerInputs = document.querySelectorAll(".support-answer-input");
+    const supportResult = document.getElementById("supportResult");
+
+    function checkAnswers() {
+      const allCorrect = Array.from(answerInputs).every((input) =>
+        input.value.trim() === correctAnswers[Number(input.dataset.answer)]
+      );
+
+      if (allCorrect) {
+        window.location.href = "riddle/riddle_omusubien.html";
+      } else {
+        supportResult.textContent = "不正解です。もう一度確認してみてください。";
+      }
+    }
+
+    document.getElementById("submitAnswers").addEventListener("click", checkAnswers);
+  </script>
+</body>
+</html>

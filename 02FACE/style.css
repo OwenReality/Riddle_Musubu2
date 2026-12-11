@@ -1,0 +1,390 @@
+body {
+  font-family: sans-serif;
+  background-color: #02FACE;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+}
+
+.card {
+  margin: auto 0;
+  background: white;
+  padding: 50px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  text-align: center;
+  max-width: 600px;
+  width: 90%;
+}
+
+.site-footer {
+  flex-shrink: 0;
+  padding: 10px 12px;
+  color: #000;
+  font-size: 13px;
+  text-align: center;
+}
+
+.question-image {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto 20px;
+  border-radius: 8px;
+}
+
+.question {
+  background: #f8f9fa;
+  padding: 15px;
+  border-radius: 8px;
+  font-weight: bold;
+  line-height: 1.6;
+}
+
+.answer-box {
+  margin-top: 20px;
+}
+
+input {
+  padding: 10px;
+  font-size: 16px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  width: 60%;
+}
+
+button {
+  padding: 10px 15px;
+  font-size: 16px;
+  background: #1976d2;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #1565c0;
+}
+
+.image-zoom-trigger {
+  display: block;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+
+.image-zoom-trigger:hover {
+  background: transparent;
+}
+
+.image-zoom-trigger .question-image {
+  margin-bottom: 0;
+}
+
+.home-button {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 10px 15px;
+  border-radius: 6px;
+  background: #1976d2;
+  color: white;
+  text-decoration: none;
+}
+
+.home-button:hover,
+.home-button:focus-visible {
+  background: #1565c0;
+}
+
+.result {
+  margin-top: 15px;
+  font-weight: bold;
+}
+
+.home-card {
+  box-sizing: border-box;
+  width: min(90%, 700px);
+  padding: clamp(20px, 5vw, 40px);
+}
+
+.home-title {
+  margin: 0 0 24px;
+  font-size: clamp(20px, 4vw, 28px);
+}
+
+.image-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(8px, 2vw, 16px);
+}
+
+.image-placeholder {
+  display: flex;
+  aspect-ratio: 1;
+  align-items: center;
+  justify-content: center;
+  border: 2px dashed #8aabc2;
+  border-radius: 50%;
+  background: #eef5fa;
+  color: #34566e;
+  font-size: clamp(10px, 2vw, 14px);
+  text-decoration: none;
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.image-placeholder.completed {
+  border: 4px solid #f4a3b4;
+}
+
+.image-placeholder:hover,
+.image-placeholder:focus-visible {
+  background: #dcecf7;
+  transform: scale(1.05);
+}
+
+.image-placeholder img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.hint-choice {
+  padding: 0;
+  cursor: pointer;
+}
+
+.hint-choice:focus-visible {
+  outline: 3px solid #1976d2;
+  outline-offset: 3px;
+}
+
+.hint-panel {
+  margin: 20px 0 32px;
+}
+
+.help-ao-options[aria-label="ヒントの操作"] {
+  margin-top: 20px;
+}
+
+.hint-list {
+  display: grid;
+  gap: 8px;
+}
+
+.hint-item {
+  border: 1px solid #8aabc2;
+  border-radius: 6px;
+  text-align: left;
+}
+
+.hint-item summary {
+  padding: 12px 14px;
+  border-radius: 6px;
+  background: #eef5fa;
+  cursor: pointer;
+  font-size: clamp(10px, 1.7vw, 13px);
+  font-weight: bold;
+}
+
+.hint-content {
+  margin: 0;
+  padding: 12px 14px;
+}
+
+.ugamusubi-hint-section {
+  margin: 24px 0;
+}
+
+.ugamusubi-hint-title {
+  margin: 0 0 12px;
+  font-size: 18px;
+}
+
+.ugamusubi-hint-buttons {
+  display: grid;
+  gap: 10px;
+}
+
+.ugamusubi-hint-choice {
+  width: 100%;
+  border: 0;
+  cursor: pointer;
+  font-family: inherit;
+  text-align: left;
+}
+
+.help-link {
+  display: block;
+  margin-top: 24px;
+}
+
+.help-link[hidden] {
+  display: none;
+}
+
+.help-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: pointer;
+}
+
+.help-ao-card {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 0.9fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 56px);
+  width: min(92%, 1000px);
+  max-width: 1000px;
+  padding: clamp(24px, 5vw, 56px);
+}
+
+.help-ao-content {
+  min-width: 0;
+}
+
+.help-ao-dialogue {
+  position: relative;
+  margin: 0 0 32px;
+  padding: 20px 24px;
+  border-radius: 20px;
+  background: #f8f9fa;
+  font-size: clamp(20px, 3vw, 28px);
+  font-weight: bold;
+  line-height: 1.5;
+}
+
+.help-ao-dialogue::after {
+  position: absolute;
+  right: -12px;
+  bottom: 20px;
+  width: 0;
+  height: 0;
+  border-top: 12px solid transparent;
+  border-bottom: 12px solid transparent;
+  border-left: 14px solid #f8f9fa;
+  content: "";
+}
+
+.help-ao-options {
+  display: grid;
+  gap: 14px;
+}
+
+.help-ao-option {
+  display: block;
+  padding: 14px 18px;
+  border-radius: 8px;
+  background: #1976d2;
+  color: white;
+  font-size: 17px;
+  font-weight: bold;
+  line-height: 1.5;
+  text-decoration: none;
+  transition: background-color 0.2s;
+}
+
+.help-ao-option:hover,
+.help-ao-option:focus-visible {
+  background: #1565c0;
+}
+
+.help-ao-image {
+  display: block;
+  width: 100%;
+  max-height: 70vh;
+  object-fit: contain;
+}
+
+.support-ugamusubi-card {
+  box-sizing: border-box;
+  width: min(92%, 900px);
+  max-width: 900px;
+  padding: clamp(20px, 5vw, 40px);
+}
+
+.support-word-banks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 24px 0;
+}
+
+.support-word-bank {
+  min-height: 120px;
+  padding: 16px;
+  border-radius: 8px;
+  text-align: left;
+}
+
+.support-word-bank--red {
+  background: #ffe1e1;
+}
+
+.support-word-bank--blue {
+  background: #dceeff;
+}
+
+.support-word-bank h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.support-word-list {
+  margin-bottom: 0;
+}
+
+.support-answer-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 16px;
+  text-align: left;
+}
+
+.support-answer-grid label {
+  display: grid;
+  gap: 6px;
+  font-weight: bold;
+}
+
+.support-answer-input {
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.support-home-button {
+  margin-top: 24px;
+}
+
+@media (max-width: 640px) {
+  .help-ao-card {
+    grid-template-columns: 1fr;
+  }
+
+  .support-word-banks,
+  .support-answer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .help-ao-dialogue::after {
+    right: 28px;
+    bottom: -12px;
+    border-top: 14px solid #f8f9fa;
+    border-right: 12px solid transparent;
+    border-bottom: 0;
+    border-left: 12px solid transparent;
+  }
+
+  .help-ao-image {
+    max-height: 50vh;
+  }
+}
